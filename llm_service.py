@@ -11,10 +11,12 @@ load_dotenv()
 _client = None
 
 MODEL_NAME = "openai/gpt-oss-20b"
+'''Lazy Intitialization of Groq client. when pytest will be imported the groq api key will not
+be required'''
 def get_client():
     global _client
     if _client is None:
-        api_key = os.getenv("GROQ_API_KEY")
+        api_key = os.getenv("GROQ_API_KEY").strip()
         if not api_key:
             raise ValueError("GROQ_API_KEY not found in .env file")
         _client = Groq(api_key=api_key)
