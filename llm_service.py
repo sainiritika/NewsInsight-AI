@@ -7,18 +7,21 @@ from schemas import ArticleAnalysis
 
 load_dotenv()
 
-api_key = os.getenv("GROQ_API_KEY")
 
-if not api_key:
-    raise ValueError("GROQ_API_KEY not found in .env file")
-
-client = Groq(api_key=api_key)
+_client = None
 
 MODEL_NAME = "openai/gpt-oss-20b"
-
+def get_client():
+    global _client
+    if _client is None:
+        api_key = os.getenv("GROQ_API_KEY")
+        if not api_key:
+            raise ValueError("GROQ_API_KEY not found in .env file")
+        _client = Groq(api_key=api_key)
+    return _client
 
 def generate_response(prompt: str):
-    response = client.chat.completions.create(
+    response = get_client().chat.completions.create(
         model=MODEL_NAME,
         messages=[
             {
@@ -93,7 +96,7 @@ def generate_response(prompt: str):
 
 
 def generate_answer(prompt: str):
-    response = client.chat.completions.create(
+    response = get_client().chat.completions.create(
         model=MODEL_NAME,
         messages=[
             {
