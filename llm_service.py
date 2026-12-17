@@ -16,7 +16,7 @@ be required'''
 def get_client():
     global _client
     if _client is None:
-        api_key = os.getenv("GROQ_API_KEY").strip()
+        api_key = os.getenv("GROQ_API_KEY","").strip()
         if not api_key:
             raise ValueError("GROQ_API_KEY not found in .env file")
         _client = Groq(api_key=api_key)
